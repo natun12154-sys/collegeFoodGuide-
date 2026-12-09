@@ -107,9 +107,29 @@ main>h2::before{content:"🍴 "}
 main>h2::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--or2),transparent)}
 .foot{position:relative;z-index:1;text-align:center;padding:0 16px 36px;color:var(--sub);font-size:14px}
 .foot b{display:block;font-family:"Mali",sans-serif;font-size:18px;color:var(--or);margin-bottom:4px}
+/* ===== หน้าโหลด: ลูกบอล 3 ลูกเต้ง ===== */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(135deg,var(--or),var(--or2));transition:opacity .5s ease,visibility .5s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+#loader .balls{display:flex;gap:14px;height:70px;align-items:flex-end}
+#loader .ball{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(160,60,0,.25);animation:ballBounce .8s infinite}
+#loader .ball:nth-child(2){background:#FFE9C2;animation-delay:.13s}
+#loader .ball:nth-child(3){background:#FFD166;animation-delay:.26s}
+#loader p{margin:0;color:#fff;font-family:"Mali",sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em}
+@keyframes ballBounce{
+  0%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  50%{transform:translateY(-46px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.8,.3)}
+  100%{transform:translateY(0) scale(1.2,.8)}
+}
+/* ระหว่างโหลดให้หยุดอนิเมชันของหน้าหลักไว้ก่อน จะได้เล่นตอนเปิดหน้าจริง */
+html.loading *{animation-play-state:paused!important}
+html.loading #loader *{animation-play-state:running!important}
 </style>
 </head>
-<body>
+<body><div id="loader" role="status" aria-live="polite">
+  <div class="balls"><i class="ball"></i><i class="ball"></i><i class="ball"></i></div>
+  <p>กำลังโหลด...</p>
+</div>
+<script>document.documentElement.classList.add("loading")</script>
 <div class="bg" id="bg" aria-hidden="true"></div>
 <header class="hero">
   <h1>college Food Guide</h1>
@@ -257,6 +277,20 @@ document.addEventListener("input",function(e){
 
 window.addEventListener("hashchange",render);
 render();
+// หน้าโหลด: แสดงอย่างน้อย 1.4 วินาที แล้วค่อยเฟดออกเมื่อหน้าและรูปโหลดเสร็จ
+(function(){
+  var ld=document.getElementById("loader"),start=Date.now(),done=false;
+  function finish(){
+    if(done)return;done=true;
+    setTimeout(function(){
+      ld.classList.add("hide");
+      document.documentElement.classList.remove("loading");
+      setTimeout(function(){ld.remove()},600);
+    },Math.max(0,1400-(Date.now()-start)));
+  }
+  if(document.readyState==="complete")finish();else window.addEventListener("load",finish);
+  setTimeout(finish,3500); // กันค้าง: ไม่เกิน 3.5 วินาทีต้องเข้าหน้าหลัก
+})();
 </script>
 </body>
 </html>
