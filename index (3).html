@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>college Food Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4E5;--card:#fff;--ink:#3B1F0A;--sub:#8A5A33;--or:#FF7A00;--or2:#FFB020;--line:#FFD9A8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1608;--card:#3B2210;--ink:#FFF1E0;--sub:#F2C28F;--line:#6B3F1C}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+a:focus,button:focus,.fav:focus{outline:none}
+.shop,.back,.rand,.fav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Prompt",system-ui,sans-serif}
+.hero{background:linear-gradient(135deg,var(--or),var(--or2));padding:56px 20px 64px;text-align:center;border-radius:0 0 36px 36px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-64px;background-image:linear-gradient(to right,rgba(255,255,255,.18) 2px,transparent 2px),linear-gradient(to bottom,rgba(255,255,255,.18) 2px,transparent 2px);background-size:40px 40px;animation:heroGrid 3.5s linear infinite;will-change:transform;pointer-events:none}
+@keyframes heroGrid{from{transform:translate(0,0)}to{transform:translate(40px,40px)}}
+.hero h1,.hero p,.garland{position:relative;z-index:1}
+.hero h1{font-family:"Mali","Prompt",sans-serif;font-weight:700;font-size:clamp(34px,8vw,64px);margin:0;color:#fff;text-shadow:0 3px 0 rgba(160,60,0,.35);animation:fadeIn 2.8s ease-out both}
+.hero p{margin:10px 0 0;color:#FFF3E0;font-size:17px;animation:fadeIn 2.8s ease-out .6s both}
+@keyframes fadeIn{from{opacity:.08}to{opacity:1}}
+main{max-width:980px;margin:0 auto;padding:28px 16px 48px;transition:opacity .28s ease}
+main.fade-out{opacity:0}
+h2{font-family:"Mali",sans-serif;font-size:24px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.shop{display:block;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .15s,border-color .15s;animation:popUp .6s cubic-bezier(.22,1,.36,1) both}
+.shop:hover,.shop:focus-visible{transform:translateY(-4px);border-color:var(--or);outline:none}
+.pic{height:130px;display:flex;align-items:center;justify-content:center;font-size:58px;background-size:cover;background-position:center}
+.shop b{display:block;padding:12px 14px 2px;font-size:17px}
+.shop span{display:block;padding:0 14px 14px;color:var(--sub);font-size:14px}
+.back{display:inline-block;margin:0 0 16px;padding:8px 16px;border-radius:99px;background:var(--or);color:#fff;text-decoration:none;font-weight:600;animation:slideIn .5s cubic-bezier(.22,1,.36,1) both}
+.head{border-radius:24px;overflow:hidden;background:var(--card);border:2px solid var(--line);margin-bottom:20px;animation:popUp .65s cubic-bezier(.22,1,.36,1) .05s both}
+.head .pic{height:170px;font-size:80px}
+.head h2{padding:14px 18px 0;margin:0}
+.head p{padding:0 18px 16px;margin:4px 0 0;color:var(--sub)}
+.menu{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:24px}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px dashed var(--line);font-size:17px;animation:slideIn .55s cubic-bezier(.22,1,.36,1) both}
+.menu li:last-child{border:0}
+.menu em{font-style:normal;font-weight:600;color:var(--or);white-space:nowrap}
+
+/* ===== อนิเมชันเข้าร้าน ===== */
+@keyframes popUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.menu li:nth-child(1){animation-delay:.2s}
+.menu li:nth-child(2){animation-delay:.26s}
+.menu li:nth-child(3){animation-delay:.32s}
+.menu li:nth-child(4){animation-delay:.38s}
+.menu li:nth-child(5){animation-delay:.44s}
+.menu li:nth-child(6){animation-delay:.5s}
+.menu li:nth-child(n+7){animation-delay:.56s}
+.shop:nth-child(1){animation-delay:.1s}
+.shop:nth-child(2){animation-delay:.18s}
+.shop:nth-child(3){animation-delay:.26s}
+.shop:nth-child(4){animation-delay:.34s}
+.shop:nth-child(5){animation-delay:.42s}
+.shop:nth-child(6){animation-delay:.5s}
+.shop:nth-child(7){animation-delay:.58s}
+.grid.leaving .shop{opacity:0;transform:scale(.94);transition:opacity .35s ease,transform .45s cubic-bezier(.4,0,.2,1);animation:none;pointer-events:none}
+.grid.leaving .shop.picked{opacity:1;transform:scale(1.04);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero h1,.hero p,.shop,.back,.head,.menu li{animation:none}}
+/* ===== พื้นหลังรูปภาพลอยเฉียง 45 องศา ===== */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
+.bg img{position:absolute;top:-120px;opacity:.3;animation:drift linear infinite;will-change:transform;backface-visibility:hidden;object-fit:contain}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dist),var(--dist)) rotate(360deg)}}
+.hero,main{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.bg img{animation:none}}
+/* ===== ของเพิ่ม: ค้นหา สุ่มเมนู หัวใจ ราคาเริ่มต้น ===== */
+.shop{position:relative}
+.grid.nofx .shop{animation:none}
+.tools{display:flex;align-items:center;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+.tools input{flex:1;min-width:160px;padding:12px 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.tools input:focus{outline:none;border-color:var(--or)}
+.budbox{height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:99px;border:2px solid var(--line);background:var(--card)}
+.budbox:focus-within{border-color:var(--or)}
+.budbox img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+.rand{height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:0;border-radius:99px;background:var(--or);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.pickcard{display:block;margin:0 0 18px;padding:14px 18px;border-radius:18px;background:var(--card);border:2px dashed var(--or);color:var(--ink);text-decoration:none;animation:popUp .4s both}
+.fav{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;cursor:pointer}
+.price{display:inline-block;margin:0 14px 14px;padding:3px 10px;border-radius:99px;background:rgba(255,122,0,.15);color:var(--or);font-size:13px;font-weight:600}
+.best{margin-left:8px;font-size:12px;background:var(--or);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600;white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:30px}
+.note{margin-top:20px;color:var(--sub);font-size:13px;text-align:center}
+.pickcard{line-height:1.9}
+.pickcard a{color:var(--or);font-weight:600;text-decoration:none}
+.pickcard small{color:var(--sub);font-weight:400}
+.menu li span{flex:1;min-width:0}
+.menu li.sec{display:block;font-family:"Mali",sans-serif;font-weight:700;font-size:16px;color:var(--or);background:rgba(255,122,0,.12)}
+.menu li.empty{justify-content:center;color:var(--sub)}
+.menu li:first-child.sec{border-radius:22px 22px 0 0}
+/* ===== ตัวเลือกจำนวนอย่างที่สุ่ม ===== */
+.step{height:46px;display:flex;align-items:center;gap:6px;padding:0 6px 0 16px;border:2px solid var(--or);border-radius:99px;background:var(--card);color:var(--ink);font-weight:600;-webkit-user-select:none;user-select:none}
+.step b{font-size:20px;color:var(--or);min-width:14px;text-align:center}
+.step .arr{display:flex;flex-direction:column;gap:2px}
+.step .arr button{border:0;background:var(--or);color:#fff;border-radius:8px;width:34px;height:17px;padding:0;line-height:1;font-size:10px;cursor:pointer}
+.step .arr button:active{transform:scale(.92)}
+#budget{flex:none;width:54px;min-width:0;padding:4px 0;border:0;border-radius:0;background:transparent;font-size:15px}
+/* ===== ตกแต่ง 3 อย่าง (เบา ไม่มีอนิเมชันหนัก) ===== */
+/* 1) ขอบล่างหัวเว็บเป็นลายผ้าใบร้านค้า */
+.hero{border-radius:0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;z-index:2;background:radial-gradient(circle at 20px -1px,transparent 17px,var(--bg) 18px);background-size:40px 20px;background-repeat:repeat-x}
+/* 2) แถวอาหารใต้ชื่อเว็บ */
+.garland{margin-top:14px;font-size:26px;letter-spacing:10px;animation:fadeIn 2.8s ease-out 1s both}
+/* 3) หัวข้อมีไอคอนและเส้นใต้ไล่สี + ท้ายหน้ามีข้อความทิ้งท้าย */
+main>h2{display:inline-block;position:relative;padding-bottom:8px}
+main>h2::before{content:"🍴 "}
+main>h2::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--or2),transparent)}
+.foot{position:relative;z-index:1;text-align:center;padding:0 16px 36px;color:var(--sub);font-size:14px}
+.foot b{display:block;font-family:"Mali",sans-serif;font-size:18px;color:var(--or);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<header class="hero">
+  <h1>college Food Guide</h1>
+  <p>เลือกร้านที่ชอบ ดูเมนูและราคาได้เลย</p>
+  <div class="garland" aria-hidden="true"> </div>
+</header>
+<main id="app"></main>
+<footer class="foot"><b>ขอให้อร่อยนะ 😋</b>college Food Guide  </footer>
+<script>
+// แก้ข้อมูลร้านและเมนูตรงนี้ได้เลย. ใส่รูปจริงโดยเพิ่ม img: "ชื่อรูป.jpg" ในแต่ละร้าน
+var shops=[
+{id:"shop-1",name:"ร้านโดนเส้น",tag:"ชาบู",emoji:"🥘",c:["#FFB020","#FF7A00"],menu:[]},
+{id:"shop-2",name:"ร้านป้านุ้ย",tag:"ตามสั่ง",emoji:"🍱",c:["#FF9A3C","#E85D04"],menu:[
+["ตามสั่ง 1 อย่าง",25],["ตามสั่ง 2 อย่าง",30],["เพิ่มกับ (อย่างละ)",5,0,1],["เพิ่มข้าว",5,0,1]]},
+{id:"shop-3",name:"ร้านพี่แอน",tag:"ตามสั่ง ข้าวมันไก่ ขนมจีน",emoji:"🍲",c:["#FFD166","#FF9F1C"],menu:[
+["ตามสั่ง 1 อย่าง",25],["ตามสั่ง 2 อย่าง",30],["เพิ่มกับ (อย่างละ)",5,0,1],["เพิ่มข้าว",5,0,1],["ข้าวมันไก่","30-40"],["ขนมจีน",30]]},
+{id:"shop-4",name:"ร้านอิ่มอร่อย",tag:"น้ำปั่น ลูกชิ้นทอด เฟรนช์ฟรายส์",emoji:"🧋",c:["#FF8F3F","#FF6B00"],menu:[
+["เฟรนช์ฟรายส์ชีส (เกลือ / ชีส / บาร์บิคิว / ปาปริก้า)",25],["ลูกชิ้นทอดทุกไม้",5,0,1],["น้ำไม่ปั่น",20],["น้ำปั่น",25],
+["เพิ่มโอริโอ้ / ปีโป้ / โยเกิร์ต",5,0,1],["ไข่มุก / วุ้นสลัด","ฟรี",0,1],
+["#เมนู OREO"],["นมสดโอริโอ้",30],["กาแฟโอริโอ้",30],["โกโก้โอริโอ้",30],["ชาเขียวโอริโอ้",30],["เผือกโอริโอ้",30],["นมชมพูโอริโอ้",30],["ชาไทยโอริโอ้",30],["มัทฉะโอริโอ้",30],
+["#เมนูเฉาก๊วย"],["เฉาก๊วยโบราณ",20],["เฉาก๊วยนมสด",25],
+["#เมนูชานมไข่มุก"],["ชาไทย",25],["ชาเขียว",25],["โกโก้",25],["ชาไต้หวัน",25],["นมชมพู",25],["นมเขียว",25],["เผือก",25],["นมสด",25],["โอวัลติน",25],["กาแฟ",25],["นมสดคาราเมล",25],["นมสดบราวชูก้า",25]]},
+{id:"shop-5",name:"ร้านสามพี่น้อง",tag:"ข้าวมันไก่ ก๋วยเตี๋ยวและโจ๊ก",emoji:"🍱",c:["#FFBE55","#EF6C00"],menu:[
+["ข้าวมันไก่ (ต้ม / ทอด / รวม)",35],["ข้าวต้ม","20/25"],["ก๋วยเตี๋ยวไก่ตุ๋น","30/40"]]}
+];
+function pic(s){var bg=s.img?"background-image:url("+s.img+")":"background:linear-gradient(135deg,"+s.c[0]+","+s.c[1]+")";return '<div class="pic" style="'+bg+'">'+(s.img?'':s.emoji)+'</div>';}
+function favs(){try{return JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){return[]}}
+function saveFavs(a){try{localStorage.setItem("fav",JSON.stringify(a))}catch(e){}}
+// รูปแบบเมนู: ["ชื่อ",ราคา] | ["ชื่อ",ราคา,1] = ขายดี | ["ชื่อ",ราคา,0,1] = ของเพิ่ม | ["#หัวข้อ"] = หัวข้อแยกหมวด
+function nums(p){return typeof p==="number"?[p]:(String(p).match(/\d+/g)||[]).map(Number)}
+function fmtP(p){return typeof p==="number"||/\d/.test(p)?p+" บาท":p}
+function minP(s){var a=[];s.menu.forEach(function(m){if(m[0].charAt(0)!=="#"&&!m[3])a=a.concat(nums(m[1]))});return a.length?Math.min.apply(null,a):null}
+function menuHtml(s){
+  if(!s.menu.length)return '<li class="empty">เมนูกำลังอัปเดต 🍳</li>';
+  return s.menu.map(function(m){
+    if(m[0].charAt(0)==="#")return '<li class="sec">'+m[0].slice(1)+'</li>';
+    return '<li><span>'+m[0]+(m[2]?'<b class="best">ขายดี</b>':'')+'</span><em>'+fmtP(m[1])+'</em></li>';
+  }).join("");
+}
+var cnt=2; // จำนวนอย่างที่สุ่ม (1-3)
+function stepHtml(){return '<div class="step"><b id="cntv">'+cnt+'</b><span>อย่าง</span><div class="arr"><button data-d="1" aria-label="เพิ่มจำนวน">▲</button><button data-d="-1" aria-label="ลดจำนวน">▼</button></div></div>'}
+function combos(pool,k,start,cur,sum,bud,out){
+  if(cur.length===k){out.push(cur.slice());return;}
+  for(var i=start;i<pool.length;i++){
+    var z=pool[i];
+    if(cur.some(function(c){return c.s.id===z.s.id}))continue;
+    if(bud&&sum+z.p>bud)continue;
+    cur.push(z);combos(pool,k,i+1,cur,sum+z.p,bud,out);cur.pop();
+  }
+}
+function cards(q){
+  var f=favs();q=(q||"").trim().toLowerCase();
+  var list=shops.filter(function(x){return !q||(x.name+" "+x.tag+" "+x.menu.map(function(m){return m[0]}).join(" ")).toLowerCase().indexOf(q)>-1});
+  list.sort(function(a,b){return (f.indexOf(a.id)>-1?0:1)-(f.indexOf(b.id)>-1?0:1)});
+  if(!list.length)return '<div class="empty">ไม่เจอร้านหรือเมนูที่ค้นหา 🍽️</div>';
+  return list.map(function(x){return '<a class="shop" href="#'+x.id+'"><i class="fav" data-id="'+x.id+'">'+(f.indexOf(x.id)>-1?"❤️":"🤍")+'</i>'+pic(x)+'<b>'+x.name+'</b><span>'+x.tag+'</span>'+(minP(x)!==null?'<small class="price">เริ่มต้น '+minP(x)+' บาท</small>':'')+'</a>'}).join("");
+}
+function render(){
+  var h=location.hash.replace("#",""),s=shops.filter(function(x){return x.id===h})[0],app=document.getElementById("app");
+  app.classList.remove("fade-out");
+  if(s){
+    app.innerHTML='<a class="back" href="#">← กลับหน้าแรก</a><div class="head">'+pic(s)+'<h2>'+s.name+'</h2><p>'+s.tag+'</p></div><ul class="menu">'+menuHtml(s)+'</ul><p class="note">* ราคาและเมนูอาจเปลี่ยนแปลงตามที่ร้านกำหนด</p>';
+  }else{
+    app.innerHTML='<div class="tools"><div class="budbox"><img src="1000018117.png" alt=""><input id="budget" type="number" inputmode="numeric" min="0" placeholder="งบ" aria-label="งบ (บาท)"></div>'+stepHtml()+'<button class="rand" id="rand">🎲 วันนี้กินอะไรดี</button></div><div id="pick"></div><div class="grid">'+cards("")+'</div>';
+  }
+  window.scrollTo(0,0);
+}
+
+// เปิดหน้าร้านตรงๆ หรือรีเฟรช ให้มีหน้าหลักรองอยู่ข้างล่างเสมอ ย้อนกลับแล้วไปหน้าหลักทุกครั้ง
+(function(){
+  var h=location.hash;
+  if(h&&h!=="#"){history.replaceState(null,"",location.pathname+location.search);history.pushState(null,"",h);}
+})();
+
+document.addEventListener("click",function(e){
+  // กดหัวใจ: บันทึกร้านโปรด (ร้านโปรดขึ้นก่อน)
+  var fv=e.target.closest(".fav");
+  if(fv){
+    e.preventDefault();
+    var a=favs(),i=a.indexOf(fv.getAttribute("data-id"));
+    if(i>-1)a.splice(i,1);else a.push(fv.getAttribute("data-id"));
+    saveFavs(a);
+    var g=document.querySelector(".grid"),qi=document.getElementById("q");
+    g.className="grid nofx";g.innerHTML=cards(qi?qi.value:"");
+    return;
+  }
+  // ลูกศรขึ้น/ลง ปรับจำนวนอย่างที่จะสุ่ม (1-3)
+  var st=e.target.closest(".step .arr button");
+  if(st){
+    cnt=Math.max(1,Math.min(3,cnt+(+st.getAttribute("data-d"))));
+    document.getElementById("cntv").textContent=cnt;
+    return;
+  }
+  // ปุ่มสุ่มเมนู
+  if(e.target.closest("#rand")){
+    var pool=[];
+    shops.forEach(function(x){x.menu.forEach(function(m){if(m[0].charAt(0)!=="#"&&!m[3]){var ns=nums(m[1]);if(ns.length)pool.push({n:m[0],p:Math.min.apply(null,ns),v:typeof m[1]!=="number",l:fmtP(m[1]),s:x});}});});
+    var bud=+(document.getElementById("budget")||{}).value,box=document.getElementById("pick"),k=cnt,res=[];
+    // ถ้างบไม่พอสำหรับจำนวนที่เลือก ให้ลดลงทีละอย่างจนกว่าจะพอ
+    for(;k>=1;k--){res=[];combos(pool,k,0,[],0,bud,res);if(res.length)break;}
+    if(!res.length){box.innerHTML='<div class="pickcard">😅 งบ '+bud+' บาท น้อยไปหน่อย ลองเพิ่มงบดูนะ</div>';return;}
+    var pr=res[Math.floor(Math.random()*res.length)],tot=0,anyv=pr.some(function(z){return z.v});
+    box.innerHTML='<div class="pickcard">'+(k<cnt?'⚠️ งบไม่พอสำหรับ '+cnt+' อย่าง<br>':'')+'🎉 '+(k===1?"วันนี้กิน":k===2?"วันนี้กินคู่กัน":"วันนี้กิน 3 อย่าง")+pr.map(function(z,i){tot+=z.p;return '<br>'+(i?'➕ ':'')+'<a href="#'+z.s.id+'">'+z.n+' <small>('+z.s.name+' · '+z.l+')</small></a>'}).join("")+(k>1?'<br><b>รวม'+(anyv?'เริ่มต้น ':' ')+tot+' บาท</b>':'')+'</div>';
+    return;
+  }
+  // ปุ่มกลับหน้าแรก: ย้อนประวัติ ไม่เปิดหน้าหลักซ้อน
+  var b=e.target.closest(".back");
+  if(b){e.preventDefault();history.back();return;}
+  // กดการ์ดร้าน: เล่นอนิเมชันก่อนค่อยเปลี่ยนหน้า
+  var card=e.target.closest(".shop");
+  if(card){
+    e.preventDefault();
+    var id=card.getAttribute("href");
+    document.querySelector(".grid").classList.add("leaving");
+    card.classList.add("picked");
+    setTimeout(function(){document.getElementById("app").classList.add("fade-out")},180);
+    setTimeout(function(){location.hash=id},400);
+  }
+});
+
+// พื้นหลังรูปภาพลอยเฉียง 45 องศา (จากซ้ายบนไปขวาล่าง)
+(function(){
+  var foods=[];
+  for(var f=1000017974;f<=1000017992;f++)foods.push(f+".png");
+  var bg=document.getElementById("bg"),W=innerWidth,H=innerHeight,dist=H+260,n=(W<700?42:64);
+  for(var i=0;i<n;i++){
+    var s=document.createElement("img");
+    s.src=foods[i%foods.length];
+    s.alt="";
+    var sz=52+Math.random()*48;
+    s.style.left=(Math.random()*(W+H)-H)+"px";
+    s.style.width=sz+"px";
+    s.style.height="auto";
+    s.style.setProperty("--dist",dist+"px");
+    s.style.animationDuration=(6+Math.random()*6)+"s";
+    s.style.animationDelay=(-Math.random()*12)+"s";
+    bg.appendChild(s);
+  }
+})();
+
+// ค้นหาร้านหรือเมนูแบบพิมพ์แล้วกรองทันที
+document.addEventListener("input",function(e){
+  if(e.target.id==="q"){var g=document.querySelector(".grid");g.className="grid nofx";g.innerHTML=cards(e.target.value);}
+});
+
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
